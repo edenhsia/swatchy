@@ -31,7 +31,7 @@ function App() {
       <div className="container mx-auto space-y-6">
         <h1 className="text-center text-2xl font-medium">Swatchy</h1>
         <ColorInput onGenerate={handleGenerate} />
-        <ColorPalette />
+        <ColorPalette palette={palette} />
         <CodeBlock code={code} />
       </div>
     </div>

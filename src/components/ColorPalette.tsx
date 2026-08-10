@@ -1,32 +1,55 @@
-const colors = [
-  { shade: 50, className: "bg-primary-50" },
-  { shade: 100, className: "bg-primary-100" },
-  { shade: 200, className: "bg-primary-200" },
-  { shade: 300, className: "bg-primary-300" },
-  { shade: 400, className: "bg-primary-400" },
-  { shade: 500, className: "bg-primary-500" },
-  { shade: 600, className: "bg-primary-600" },
-  { shade: 700, className: "bg-primary-700" },
-  { shade: 800, className: "bg-primary-800" },
-  { shade: 900, className: "bg-primary-900" },
-  { shade: 950, className: "bg-primary-950" },
-] as const;
+import { useState } from "react";
+import chroma from "chroma-js";
+import { Check, Copy } from "lucide-react";
 
-export default function ColorPalette() {
+import { type Palette } from "../utils/generatePalette";
+
+type ColorPaletteProps = {
+  palette: Palette;
+};
+
+export default function ColorPalette({ palette }: ColorPaletteProps) {
+  const [copiedShade, setCopiedShade] = useState<string | null>(null);
+
   return (
-    <div className="flex gap-3">
-      {colors.map((color) => {
+    <div className="flex gap-2">
+      {Object.entries(palette).map(function ([shade, color]) {
+        const isCopied = copiedShade === shade;
+
+        const iconColor =
+          chroma(color).luminance() > 0.5 ? "text-black" : "text-white";
+
+        async function handleCopy() {
+          await navigator.clipboard.writeText(color);
+
+          setCopiedShade(shade);
+
+          setTimeout(function () {
+            setCopiedShade(null);
+          }, 1000);
+        }
+
         return (
-          <div
-            key={color.className}
-            className="flex flex-1 flex-col items-center gap-1"
-          >
-            <span>{color.shade}</span>
+          <div key={shade} className="flex flex-1 flex-col gap-1 text-center">
+            <span>{shade}</span>
+
             <button
-              key={color.shade}
               type="button"
-              className={`${color.className} aspect-square w-full rounded shadow-md`}
-            ></button>
+              onClick={handleCopy}
+              className="group relative aspect-square flex-1 cursor-pointer rounded shadow-md"
+              style={{ backgroundColor: color }}
+            >
+              <span className="absolute inset-0 flex items-center justify-center">
+                {isCopied ? (
+                  <Check size={20} className={iconColor} />
+                ) : (
+                  <Copy
+                    size={20}
+                    className={`${iconColor} opacity-0 transition-opacity group-hover:opacity-100`}
+                  />
+                )}
+              </span>
+            </button>
           </div>
         );
       })}
