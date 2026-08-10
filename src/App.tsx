@@ -1,13 +1,22 @@
+import { useState } from "react";
+
 import ColorInput from "./components/ColorInput";
 import ColorPalette from "./components/ColorPalette";
 import CodeBlock from "./components/CodeBlock";
-import generatePalette from "./utils/generatePalette";
+import generatePalette, { type Palette } from "./utils/generatePalette";
+import generateCssVariables from "./utils/generateCssVariables";
+
+const defaultPalette = generatePalette("738b8e");
 
 function App() {
-  function handleGenerate(hex: string) {
-    const palette = generatePalette(hex);
+  const [palette, setPalette] = useState<Palette>(defaultPalette);
 
-    Object.entries(palette).forEach(function ([shade, color]) {
+  function handleGenerate(hex: string) {
+    const newPalette = generatePalette(hex);
+
+    setPalette(newPalette);
+
+    Object.entries(newPalette).forEach(function ([shade, color]) {
       document.documentElement.style.setProperty(
         `--color-primary-${shade}`,
         color,
@@ -15,13 +24,15 @@ function App() {
     });
   }
 
+  const code = generateCssVariables(palette);
+
   return (
     <div className="pt-8">
       <div className="container mx-auto space-y-6">
         <h1 className="text-center text-2xl font-medium">Swatchy</h1>
         <ColorInput onGenerate={handleGenerate} />
         <ColorPalette />
-        <CodeBlock />
+        <CodeBlock code={code} />
       </div>
     </div>
   );

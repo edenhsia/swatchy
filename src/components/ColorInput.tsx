@@ -6,7 +6,7 @@ type ColorInputProps = {
 };
 
 export default function ColorInput({ onGenerate }: ColorInputProps) {
-  const [value, setValue] = useState("5a7073");
+  const [value, setValue] = useState("738b8e");
   const [error, setError] = useState("");
 
   function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
