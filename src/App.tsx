@@ -1,10 +1,13 @@
 import ColorInput from "./components/ColorInput";
 import ColorPalette from "./components/ColorPalette";
 import CodeBlock from "./components/CodeBlock";
+import generatePalette from "./utils/generatePalette";
 
 function App() {
   function handleGenerate(hex: string) {
-    console.log(hex);
+    const palette = generatePalette(hex);
+
+    console.log(palette);
   }
 
   return (

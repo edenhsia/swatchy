@@ -14,7 +14,7 @@ export default function ColorInput({ onGenerate }: ColorInputProps) {
   }
 
   function handleGenerate() {
-    onGenerate(`#${value}`);
+    onGenerate(value);
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
