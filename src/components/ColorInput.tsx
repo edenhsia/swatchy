@@ -2,12 +2,19 @@ import { useState } from "react";
 import chroma from "chroma-js";
 
 type ColorInputProps = {
+  primaryColor: string;
   onGenerate: (hex: string) => void;
 };
 
-export default function ColorInput({ onGenerate }: ColorInputProps) {
+export default function ColorInput({
+  primaryColor,
+  onGenerate,
+}: ColorInputProps) {
   const [value, setValue] = useState("738b8e");
   const [error, setError] = useState("");
+
+  const buttonTextColor =
+    chroma(primaryColor).luminance() > 0.5 ? "text-black" : "text-white";
 
   function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
     const inputValue = event.target.value.replace(/^#/, "");
@@ -63,7 +70,7 @@ export default function ColorInput({ onGenerate }: ColorInputProps) {
 
         <button
           type="button"
-          className="bg-primary-600 rounded px-4 py-2 text-white"
+          className={`bg-primary-500 cursor-pointer rounded px-4 py-2 ${buttonTextColor}`}
           onClick={handleGenerate}
         >
           Generate
