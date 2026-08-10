@@ -12,7 +12,7 @@ export default function ColorPalette({ palette }: ColorPaletteProps) {
   const [copiedShade, setCopiedShade] = useState<string | null>(null);
 
   return (
-    <div className="flex gap-2">
+    <div className="grid grid-cols-6 gap-2 sm:grid-cols-11">
       {Object.entries(palette).map(function ([shade, color]) {
         const isCopied = copiedShade === shade;
 
@@ -30,13 +30,13 @@ export default function ColorPalette({ palette }: ColorPaletteProps) {
         }
 
         return (
-          <div key={shade} className="flex flex-1 flex-col gap-1 text-center">
-            <span>{shade}</span>
+          <div key={shade} className="flex min-w-0 flex-col gap-1 text-center">
+            <span className="text-xs sm:text-sm">{shade}</span>
 
             <button
               type="button"
               onClick={handleCopy}
-              className="group relative aspect-square flex-1 cursor-pointer rounded shadow-md"
+              className="group relative aspect-square w-full cursor-pointer rounded shadow-md"
               style={{ backgroundColor: color }}
             >
               <span className="absolute inset-0 flex items-center justify-center">

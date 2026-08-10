@@ -28,7 +28,7 @@ function App() {
 
   return (
     <div className="pt-8">
-      <div className="container mx-auto space-y-6">
+      <div className="container mx-auto space-y-6 px-4">
         <h1 className="text-center text-2xl font-medium">Swatchy</h1>
         <ColorInput primaryColor={palette[500]} onGenerate={handleGenerate} />
         <ColorPalette palette={palette} />
