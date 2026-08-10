@@ -1,4 +1,5 @@
 import ColorInput from "./components/ColorInput";
+import ColorPalette from "./components/ColorPalette";
 
 function App() {
   return (
@@ -6,6 +7,7 @@ function App() {
       <div className="container mx-auto space-y-6">
         <h1 className="text-center text-2xl font-medium">Swatchy</h1>
         <ColorInput />
+        <ColorPalette />
       </div>
     </div>
   );
