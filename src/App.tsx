@@ -7,7 +7,12 @@ function App() {
   function handleGenerate(hex: string) {
     const palette = generatePalette(hex);
 
-    console.log(palette);
+    Object.entries(palette).forEach(function ([shade, color]) {
+      document.documentElement.style.setProperty(
+        `--color-primary-${shade}`,
+        color,
+      );
+    });
   }
 
   return (
